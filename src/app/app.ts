@@ -1,12 +1,21 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
+import { Formulario } from "./components/formulario/formulario";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLinkWithHref, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('demoppw67');
+  title = "Daniel Pacheco";
+  edad = 20;
+
+  saludar(){
+    this.title = "Usted tiene " + this.edad;
+    this.edad += 1;
+  }
+  
+  
 }
